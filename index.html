@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>SILVER – یراق و اکسسوری تخصصی کفش و کیف</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="سیلور – استودیوی تخصصی یراق و اکسسوری کفش و کیف؛ انتخاب ترندهای ۲۰۲۵ برای تولیدی‌ها و برندها." />
+
+  <style>
+    :root {
+      --bg: #f5f5f5;
+      --bg-dark: #111;
+      --card: #ffffff;
+      --text-main: #111111;
+      --text-soft: #666666;
+      --accent: #e1c16e; /* طلایی خاموش */
+      --border-soft: #dedede;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #ffffff 0, #f3f3f3 38%, #eeeeee 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Layout base */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: min(1120px, 100% - 32px);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 18px 0 8px;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(245,245,245,0.92), rgba(245,245,245,0.8), transparent);
+      z-index: 10;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      letter-spacing: 0.28em;
+      font-size: 18px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(6px);
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    nav a {
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .primary-cta {
+      font-size: 13px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: #111;
+      color: #fdfdfd;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .primary-cta span {
+      font-size: 16px;
+    }
+
+    /* Hero section */
+    .hero {
+      padding: 32px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-main {
+      padding: 28px 26px 26px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #ffffff 0, #fafafa 60%, #f1eee8 100%);
+      box-shadow:
+        0 18px 40px rgba(0,0,0,0.04),
+        0 1px 0 rgba(255,255,255,0.9) inset;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 4vw, 32px);
+      font-weight: 600;
+    }
+
+    .hero-title strong {
+      font-weight: 700;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-soft);
+      max-width: 26rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255,255,255,0.8);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .secondary-cta {
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255,255,255,0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-soft);
+    }
+
+    .secondary-cta span {
+      font-size: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px solid rgba(0,0,0,0.04);
+      padding-top: 10px;
+      margin-top: 6px;
+    }
+
+    .hero-meta span strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Hero right */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-card {
+      border-radius: var(--radius);
+      background: #111;
+      color: #fefefe;
+      padding: 18px 18px 16px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(255,255,255,0.18), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-chip {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.32);
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-badge {
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .hero-card h2 {
+      font-size: 15px;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.78);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hero-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+
+    .trend-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .trend-pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,15,15,0.06);
+      background: rgba(255,255,255,0.9);
+      color: var(--text-soft);
+    }
+
+    /* Trend wall */
+    .section {
+      padding: 8px 0 30px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .trend-wall {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .trend-card {
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .trend-card::before {
+      content: attr(data-label);
+      position: absolute;
+      inset-inline-start: 12px;
+      inset-block-start: 10px;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.22);
+    }
+
+    .trend-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.06);
+      border-color: rgba(0,0,0,0.16);
+    }
+
+    .trend-cover {
+      height: 120px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #f0ede6, #f7f7f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--text-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trend-cover span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .trend-cover::after {
+      content: "";
+      position: absolute;
+      width: 110%;
+      height: 60%;
+      background:
+        radial-gradient(circle at 10% 0, rgba(0,0,0,0.03), transparent 55%),
+        radial-gradient(circle at 90% 100%, rgba(0,0,0,0.04), transparent 55%);
+      opacity: 0.9;
+    }
+
+    .trend-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .trend-body h3 {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .trend-body p {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .trend-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .trend-foot strong {
+      color: var(--text-main);
+    }
+
+    /* Factory strip */
+    .factory-strip {
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      background: #111;
+      color: #f9f9f9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .factory-title {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .factory-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      margin-top: 3px;
+    }
+
+    .factory-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 11px;
+    }
+
+    .factory-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .factory-cta {
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.04);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 20px 0 26px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      margin-top: auto;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-soft);
+    }
+
+    .footer-meta {
+      opacity: 0.8;
+    }
+
+    /* WhatsApp fab */
+    .whatsapp-fab {
+      position: fixed;
+      inset-inline-end: 18px;
+      inset-block-end: 18px;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: #25d366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.22);
+      font-size: 22px;
+      z-index: 20;
+    }
+
+    .whatsapp-fab span {
+      transform: translateY(1px);
+    }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      nav {
+        display: none;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-main {
+        order: 1;
+      }
+
+      .hero-right {
+        order: 2;
+      }
+
+      .trend-wall {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .trend-wall {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .factory-strip {
+        align-items: flex-start;
+      }
+
+      .hero-main {
+        padding: 22px 18px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <a class="whatsapp-fab" href="https://wa.me/989121234567" target="_blank" aria-label="تماس واتساپ">
+    <span>✆</span>
+  </a>
+
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <span>SILVER STUDIO</span>
+        </div>
+        <nav>
+          <a href="#trends">ترندهای ۲۰۲۵</a>
+          <a href="#factory">تولیدی‌ها</a>
+          <a href="#contact">تماس</a>
+        </nav>
+        <a class="primary-cta" href="https://wa.me/989121234567" target="_blank">
+          دریافت لیست قیمت
+          <span>⬤</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div>
+              <div class="hero-eyebrow">FOOTWEAR · ACCESSORY · STUDIO</div>
+              <h1 class="hero-title">
+                انتخاب یراق <strong>فراتر از کاتالوگ</strong><br />
+                استودیوی ترند سیلور برای کفش و کیف
+              </h1>
+              <p class="hero-sub">
+                ما فقط فروشنده یراق نیستیم؛ برای تولیدی‌ها و برندها، ترکیب‌های آمادهٔ یراق، رنگ و متریال می‌چینیم تا
+                مدل‌هایشان در بازار جنوب، تهران و صادرات «به‌چشم بیاید».
+              </p>
+
+              <div class="hero-tags">
+                <span class="hero-tag">یراق صندل و دمپایی زنانه</span>
+                <span class="hero-tag">نوار کریستالی و ۷ رج</span>
+                <span class="hero-tag">پل، سگک و اکسسوری کیف</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="hero-actions">
+                <a class="primary-cta" href="#trends">
+                  مشاهده ترندهای امروز
+                  <span>↗</span>
+                </a>
+                <a class="secondary-cta" href="https://wa.me/989121234567" target="_blank">
+                  مشاوره انتخاب یراق برای مدل شما
+                  <span>●</span>
+                </a>
+              </div>
+
+              <div class="hero-meta">
+                <span><strong>۳+</strong> بازار هدف: تهران، جنوب، مرزی</span>
+                <span><strong>۲۰۲۵</strong> انتخاب بر اساس ترندهای امسال</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <article class="hero-card">
+              <div class="hero-card-header">
+                <div class="hero-chip">WALL · 01</div>
+                <div class="hero-badge">Bird · Crystal · Gun</div>
+              </div>
+              <h2>Trend Wall / دیوار الهام صندل ۲۰۲۵</h2>
+              <p>
+                ترکیب یراق پرنده، کریستال و رنگ گان برای صندل‌های زنانه. مناسب بازار جنوب و سفارش‌های صادراتی با
+                قیمت منطقی و جلوهٔ لوکس.
+              </p>
+              <div class="hero-card-foot">
+                <div class="hero-pills">
+                  <span class="hero-pill">پرنده – سایز متوسط</span>
+                  <span class="hero-pill">کریستال دودی</span>
+                </div>
+                <div>کد پیشنهادی: <strong>TW-25A</strong></div>
+              </div>
+            </article>
+
+            <div>
+              <div class="trend-pills">
+                <span class="trend-pill">🔥 پرفروش بندرعباس / بصره</span>
+                <span class="trend-pill">🩴 مخصوص صندل و دمپایی</span>
+                <span class="trend-pill">💦 سازگار با آبکاری استاندارد</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="trends">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">ترندهای انتخاب‌شده برای تولیدی‌ها</h2>
+            <p class="section-sub">
+              سه دیوار آمادهٔ الهام؛ برای این‌که مدل بعدی شما «روی دستتان نماند».
+            </p>
+          </div>
+          <div class="section-sub">
+            انتخاب بر اساس بازخورد بازار تهران، جنوب و سفارش‌های صادراتی.
+          </div>
+        </div>
+
+        <div class="trend-wall">
+          <article class="trend-card" data-label="SANDAL · 01">
+            <div class="trend-cover">
+              <span>محل قرارگیری عکس ترکیب یراق صندل – پس‌زمینه سفید مینیمال</span>
+            </div>
+            <div class="trend-body">
+              <h3>ست صندل «جنوب لایت»</h3>
+              <p>
+                یراق پلاستیکی طرح چوب + سگک طلایی مات + نگین کریستالی دودی. مناسب صندل‌های روزمرهٔ زنانه برای
+                بازارهای جنوبی و مرزی.
+              </p>
+            </div>
+            <div class="trend-foot">
+              <span>کد دیوار: <strong>SW-01</strong></span>
+              <span>برای سایزهای ۳۷ تا ۴۰</span>
+            </div>
+          </article>
+
+          <article class="trend-card" data-label="HEELS · 02">
+            <div class="trend-cover">
+              <span>محل قرارگیری عکس یراق روی کفش پاشنه‌دار – استایل مجلسی</span>
+            </div>
+            <div class="trend-body">
+              <h3>ست مجلسی «تهران نایت»</h3>
+              <p>
+                یراق دایکاست رنگ گان + نوار کریستالی تیره برای رویهٔ کفش مجلسی. تمرکز روی مشتری شهری و کار لوکس.
+              </p>
+            </div>
+            <div class="trend-foot">
+              <span>کد دیوار: <strong>HW-02</strong></span>
+              <span>بازهٔ قیمت: متوسط رو به بالا</span>
+            </div>
+          </article>
+
+          <article class="trend-card" data-label="BAG · 03">
+            <div class="trend-cover">
+              <span>محل قرارگیری عکس اکسسوری کیف – حلقه، پل و زنجیر</span>
+            </div>
+            <div class="trend-body">
+              <h3>ست کیف «اکسپورت میکس»</h3>
+              <p>
+                حلقه و پل شیاری ۲ سانت + زنجیر سبک، مناسب کیف و ست‌های صادراتی. رنگ‌بندی قابل سفارش در طلایی، نقره‌ای و گان.
+              </p>
+            </div>
+            <div class="trend-foot">
+              <span>کد دیوار: <strong>BW-03</strong></span>
+              <span>مناسب نمونه‌سازی سریع</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="factory">
+      <div class="container">
+        <div class="factory-strip">
+          <div>
+            <div class="factory-title">سفارش اختصاصی برای تولیدی‌ها و کارگاه‌ها</div>
+            <div class="factory-sub">
+              کد مدل، بازار هدف و تیراژ را بفرستید؛ ما بر اساس آن، ترکیب یراق، رنگ و نگین پیشنهاد می‌دهیم
+              تا ریسک خواب‌ماندن کار کم شود.
+            </div>
+            <div class="factory-tags">
+              <span class="factory-tag">چیدمان ترکیب یراق برای یک مدل</span>
+              <span class="factory-tag">پیشنهاد مخصوص بازار جنوب / مرزی</span>
+              <span class="factory-tag">قابل اجرا با متریال پلاستیک و دایکاست</span>
+            </div>
+          </div>
+          <div>
+            <a class="factory-cta" href="https://wa.me/989121234567" target="_blank">
+              ارسال مدل و دریافت پیشنهاد یراق
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">تماس و همکاری</h2>
+            <p class="section-sub">
+              برای دریافت لیست قیمت، عکس واقعی کارشده و موجودی، پیام دهید.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-meta">
+          SILVER STUDIO · یراق و اکسسوری تخصصی کفش و کیف<br />
+          تهران – &lrm;آدرس مغازه / انبار (اینجا بعداً کامل می‌شود)
+        </div>
+        <div class="footer-links">
+          <a href="https://wa.me/989121234567" target="_blank">واتساپ</a>
+          <a href="#" target="_blank">اینستاگرام</a>
+          <a href="#" target="_blank">تلگرام</a>
+          <a href="#trends">ترندهای ۲۰۲۵</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
